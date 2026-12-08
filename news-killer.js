@@ -18,6 +18,6 @@
   // Watch for dynamically injected banners
   const observer = new MutationObserver(removeElements);
   observer.observe(document.body, { childList: true, subtree: true });
+  
+  console.log("Steam Library News Killer content script running.");
 })();
-
-console.log("Steam Library News Killer content script running.");

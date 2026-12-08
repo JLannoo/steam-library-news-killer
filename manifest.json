@@ -16,8 +16,17 @@
         "https://steamloopback.host/*"
       ],
       "match_about_blank": true,
-      "js": ["content.js"],
+      "js": ["news-killer.js"],
       "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://steamloopback.host/*"
+      ],
+      "match_about_blank": true,
+      "js": ["random-picker.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
     }
   ]
 }
