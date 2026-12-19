@@ -1,23 +1,22 @@
 (async () => {
-  const SELECTORS = [
-    "._17uEBe5Ri8TMsnfELvs8-N" // News container class
-  ];
+  const backend = window.opener;
+  if (!backend.libraryEventStore) {
+    console.error("[NEWS KILLER] Could not find the Event store. Aborting...");
+    return;
+  }
 
-  function removeElements() {
-    for (const selector of SELECTORS) {
-      document.querySelectorAll(selector).forEach((el) => {
-        console.log(el);
-        el.remove()
-      });
+  function getEventsOverride() {
+    return { 
+      bEventsLoaded:true,
+      bInitialLoadPending:false,
+      eventsToShow:[],
+      takeoverEvents:[]
     }
   }
 
-  // Run immediately on load
-  removeElements();
-
-  // Watch for dynamically injected banners
-  const observer = new MutationObserver(removeElements);
-  observer.observe(document.body, { childList: true, subtree: true });
+  document.addEventListener("DOMContentLoaded", () => {
+    backend.libraryEventStore.GetWhatsNewEvents = getEventsOverride;
+  })
   
   console.log("Steam Library News Killer content script running.");
 })();

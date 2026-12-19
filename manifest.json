@@ -17,7 +17,8 @@
       ],
       "match_about_blank": true,
       "js": ["news-killer.js"],
-      "run_at": "document_idle"
+      "run_at": "document_start",
+      "world": "MAIN"
     },
     {
       "matches": [
