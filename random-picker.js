@@ -18,7 +18,8 @@
  */
 
 (async () => {
-  const BUTTON_CLASS = "DialogDropDown_CurrentDisplay";
+  const BUTTON_CLASS = "DialogDropDown _DialogInputContainer";
+  const BUTTON_TEXT_CLASS = "DialogDropDown_CurrentDisplay";
   const BUTTON_MARKER = "data-pick-random";
 
   /**
@@ -116,12 +117,18 @@
     const button = document.createElement("button");
     button.className = BUTTON_CLASS;
 
+    const text = document.createElement("div")
+    text.className = BUTTON_TEXT_CLASS;
+    text.textContent = name;
+
+    button.appendChild(text)
+
     button.setAttribute(BUTTON_MARKER, "");
-    button.textContent = name;
 
     button.style.maxWidth = "fit-content";
     button.style.marginLeft = "1rem";
     button.style.cursor = "pointer";
+    button.style.padding = "6px 8px"
 
     return button;
   }
